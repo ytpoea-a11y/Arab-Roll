@@ -4,6 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>عرب رول بلاي - الرئيسية</title>
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arab-roleplay.github.io/Arab-Roll/">
+    <meta property="og:title" content="عرب رول بلاي - أفضل سيرفر MTA Roleplay">
+    <meta property="og:description" content="انضم إلى تجربة لعب فريدة مع سيرفر عرب رول بلاي. عالم مفتوح، سيارات فريدة، وظائف متنوعة، ومجتمع رائع ينتظرك!">
+    <meta property="og:image" content="https://arab-roleplay.github.io/Arab-Roll/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ar_AR">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://arab-roleplay.github.io/Arab-Roll/">
+    <meta name="twitter:title" content="عرب رول بلاي - أفضل سيرفر MTA Roleplay">
+    <meta name="twitter:description" content="انضم إلى تجربة لعب فريدة مع سيرفر عرب رول بلاي. عالم مفتوح، سيارات فريدة، وظائف متنوعة!">
+    <meta name="twitter:image" content="https://arab-roleplay.github.io/Arab-Roll/preview.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://arab-roleplay.github.io/Arab-Roll/rp-logo.png">
+
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -20,6 +41,9 @@
             --border: #1f1f2e;
             --success: #00ff88;
             --warning: #ffaa00;
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --bronze: #cd7f32;
         }
 
         * {
@@ -157,6 +181,10 @@
             text-align: center;
             padding: 8rem 5% 4rem;
             position: relative;
+            background: linear-gradient(rgba(10, 10, 15, 0.85), rgba(10, 10, 15, 0.9)), url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
         }
 
         .hero-content { max-width: 900px; }
@@ -299,6 +327,133 @@
             color: var(--primary);
         }
 
+        /* VIP Store Section */
+        .vip-section {
+            background: var(--darker);
+        }
+
+        .vip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .vip-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .vip-card:hover::before { transform: scaleX(1); }
+        .vip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .vip-card.bronze::before { background: linear-gradient(90deg, var(--bronze), #8B4513); }
+        .vip-card.silver::before { background: linear-gradient(90deg, var(--silver), #A0A0A0); }
+        .vip-card.gold::before { background: linear-gradient(90deg, var(--gold), #FFA500); }
+        .vip-card.platinum::before { background: linear-gradient(90deg, var(--primary), var(--accent)); }
+
+        .vip-card.bronze:hover { border-color: var(--bronze); }
+        .vip-card.silver:hover { border-color: var(--silver); }
+        .vip-card.gold:hover { border-color: var(--gold); }
+        .vip-card.platinum:hover { border-color: var(--primary); }
+
+        .vip-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            color: white;
+        }
+
+        .bronze .vip-icon { background: linear-gradient(135deg, var(--bronze), #8B4513); }
+        .silver .vip-icon { background: linear-gradient(135deg, var(--silver), #A0A0A0); }
+        .gold .vip-icon { background: linear-gradient(135deg, var(--gold), #FFA500); }
+        .platinum .vip-icon { background: linear-gradient(135deg, var(--primary), var(--accent)); }
+
+        .vip-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .vip-card .price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 1rem 0;
+            color: var(--text);
+        }
+
+        .vip-card .price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .vip-features {
+            list-style: none;
+            text-align: right;
+            margin: 1.5rem 0;
+            padding: 0;
+        }
+
+        .vip-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .vip-features li:last-child { border-bottom: none; }
+        .vip-features li i { color: var(--success); }
+
+        .vip-btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            margin-top: 1rem;
+        }
+
+        .bronze .vip-btn { background: linear-gradient(135deg, var(--bronze), #8B4513); }
+        .silver .vip-btn { background: linear-gradient(135deg, var(--silver), #A0A0A0); }
+        .gold .vip-btn { background: linear-gradient(135deg, var(--gold), #FFA500); }
+        .platinum .vip-btn { background: linear-gradient(135deg, var(--primary), var(--accent)); }
+
+        .vip-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -432,6 +587,11 @@
 
         .players-placeholder p {
             color: var(--text-muted);
+        }
+
+        .rules-section {
+            position: relative;
+            overflow: hidden;
         }
 
         .rules-list {
@@ -585,11 +745,6 @@
             color: var(--text-muted);
         }
 
-        footer a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
         .mobile-menu-btn {
             display: none;
             background: none;
@@ -620,6 +775,7 @@
             transform: translateY(0);
         }
     </style>
+<base target="_blank">
 </head>
 <body>
     <div class="bg-animation"></div>
@@ -633,6 +789,7 @@
         <ul class="nav-links">
             <li><a href="#home">الرئيسية</a></li>
             <li><a href="#features">المميزات</a></li>
+            <li><a href="#vip">المتجر</a></li>
             <li><a href="#server">السيرفر</a></li>
             <li><a href="#players">اللاعبين</a></li>
             <li><a href="#rules">القوانين</a></li>
@@ -669,7 +826,7 @@
                     <i class="fas fa-play"></i>
                     انضم للسيرفر
                 </a>
-                <a href="#" class="btn btn-secondary">
+                <a href="https://discord.gg/Pa9DXcV23" class="btn btn-secondary" target="_blank">
                     <i class="fab fa-discord"></i>
                     ديسكورد
                 </a>
@@ -712,6 +869,77 @@
                 <div class="feature-icon"><i class="fas fa-trophy"></i></div>
                 <h3>فعاليات أسبوعية</h3>
                 <p>شارك في الفعاليات والمسابقات الأسبوعية واربح جوائز قيمة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIP Store Section -->
+    <section id="vip" class="vip-section">
+        <div class="section-title fade-in">
+            <h2>متجر <span>VIP</span></h2>
+            <p>اختر الباقة المناسبة لك واستمتع بمميزات حصرية</p>
+        </div>
+        <div class="vip-grid">
+            <!-- Bronze -->
+            <div class="vip-card bronze fade-in">
+                <div class="vip-icon"><i class="fas fa-medal"></i></div>
+                <h3>برونز</h3>
+                <div class="price">-- <span>جنيه</span></div>
+                <ul class="vip-features">
+                    <li><i class="fas fa-check"></i> سيارة VIP</li>
+                    <li><i class="fas fa-check"></i> 100,000 فلوس</li>
+                    <li><i class="fas fa-check"></i> لقب خاص في الشات</li>
+                    <li><i class="fas fa-check"></i> وصول للأماكن الخاصة</li>
+                </ul>
+                <button class="vip-btn" onclick="buyVIP('bronze')">اشتري الآن</button>
+            </div>
+
+            <!-- Silver -->
+            <div class="vip-card silver fade-in">
+                <div class="vip-icon"><i class="fas fa-gem"></i></div>
+                <h3>فضة</h3>
+                <div class="price">-- <span>جنيه</span></div>
+                <ul class="vip-features">
+                    <li><i class="fas fa-check"></i> 3 سيارات VIP</li>
+                    <li><i class="fas fa-check"></i> 500,000 فلوس</li>
+                    <li><i class="fas fa-check"></i> لقب VIP في الشات</li>
+                    <li><i class="fas fa-check"></i> منزل خاص</li>
+                    <li><i class="fas fa-check"></i> أولوية في الدخول</li>
+                </ul>
+                <button class="vip-btn" onclick="buyVIP('silver')">اشتري الآن</button>
+            </div>
+
+            <!-- Gold -->
+            <div class="vip-card gold fade-in">
+                <div class="vip-icon"><i class="fas fa-crown"></i></div>
+                <h3>ذهب</h3>
+                <div class="price">-- <span>جنيه</span></div>
+                <ul class="vip-features">
+                    <li><i class="fas fa-check"></i> 5 سيارات VIP نادرة</li>
+                    <li><i class="fas fa-check"></i> 1,000,000 فلوس</li>
+                    <li><i class="fas fa-check"></i> لقب Gold في الشات</li>
+                    <li><i class="fas fa-check"></i> قصر/فيلا خاصة</li>
+                    <li><i class="fas fa-check"></i> أولوية قصوى</li>
+                    <li><i class="fas fa-check"></i> دعم فني 24/7</li>
+                </ul>
+                <button class="vip-btn" onclick="buyVIP('gold')">اشتري الآن</button>
+            </div>
+
+            <!-- Platinum -->
+            <div class="vip-card platinum fade-in">
+                <div class="vip-icon"><i class="fas fa-star"></i></div>
+                <h3>بلاتينيوم</h3>
+                <div class="price">-- <span>جنيه</span></div>
+                <ul class="vip-features">
+                    <li><i class="fas fa-check"></i> 10 سيارات VIP نادرة</li>
+                    <li><i class="fas fa-check"></i> 5,000,000 فلوس</li>
+                    <li><i class="fas fa-check"></i> لقب Platinum في الشات</li>
+                    <li><i class="fas fa-check"></i> قصر فاخر + جراج خاص</li>
+                    <li><i class="fas fa-check"></i> أولوية مطلقة</li>
+                    <li><i class="fas fa-check"></i> دعم فني 24/7</li>
+                    <li><i class="fas fa-check"></i> مسموح بـ Custom Skin</li>
+                </ul>
+                <button class="vip-btn" onclick="buyVIP('platinum')">اشتري الآن</button>
             </div>
         </div>
     </section>
@@ -781,7 +1009,7 @@
         </div>
     </section>
 
-    <section id="rules">
+    <section id="rules" class="rules-section">
         <div class="section-title fade-in">
             <h2>قوانين <span>السيرفر</span></h2>
             <p>يرجى الالتزام بالقوانين التالية لضمان تجربة ممتعة للجميع</p>
@@ -852,7 +1080,7 @@
             </div>
             <div class="staff-card fade-in">
                 <div class="staff-avatar"><i class="fas fa-gavel"></i></div>
-                <h3>قريباً</h3>
+                <h3>Mohamed123</h3>
                 <span class="staff-role role-mod">مشرف</span>
                 <p>مسؤول عن تطبيق القوانين ومساعدة اللاعبين</p>
             </div>
@@ -865,7 +1093,7 @@
             <p>انضم لمجتمعنا على منصات التواصل الاجتماعي</p>
         </div>
         <div class="social-links">
-            <a href="#" class="social-link discord"><i class="fab fa-discord"></i></a>
+            <a href="https://discord.gg/Pa9DXcV23" class="social-link discord" target="_blank"><i class="fab fa-discord"></i></a>
             <a href="#" class="social-link youtube"><i class="fab fa-youtube"></i></a>
             <a href="#" class="social-link tiktok"><i class="fab fa-tiktok"></i></a>
             <a href="#" class="social-link instagram"><i class="fab fa-instagram"></i></a>
@@ -915,6 +1143,10 @@
 
         function copyIP() {
             alert('عنوان السيرفر سيتم الإعلان عنه قريباً!');
+        }
+
+        function buyVIP(plan) {
+            alert('سيتم فتح المتجر قريباً! الباقة المختارة: ' + plan);
         }
 
         window.addEventListener('scroll', () => {
